@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les familles de poules et les poulaillers</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue&display=swap" rel="stylesheet">
+
+  <style>
+    /* Appliquer à tous les éléments */
+    html, body, div, span, applet, object, iframe,
+    h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+    a, abbr, acronym, address, big, cite, code,
+    del, dfn, em, img, ins, kbd, q, s, samp,
+    small, strike, strong, sub, sup, tt, var,
+    b, u, i, center,
+    dl, dt, dd, ol, ul, li,
+    fieldset, form, label, legend,
+    table, caption, tbody, tfoot, thead, tr, th, td,
+    article, aside, canvas, details, embed,
+    figure, figcaption, footer, header, hgroup,
+    menu, nav, output, ruby, section, summary,
+    time, mark, audio, video, input, button, textarea, select {
+        font-family: "Comic Sans MS", "Comic Neue", cursive, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #87CEEB 0%, #98FB98 100%);
+        margin: 0;
+        padding: 10px;
+        height: 100vh;
+        overflow-y: auto;
+    }
+        
+        .container {
+            width: calc(100% - 20px);
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .teacher-page { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: flex-start; 
+            height: 100%; 
+        }
+        .teacher-page.hidden { display: none; }
+
+        .student-page { 
+            display: none; 
+            flex-direction: column; 
+            height: 100%; 
+        }
+        .student-page.active { display: flex; }
+
+        h1 { 
+            text-align: center; 
+            color: #8B4513; 
+            font-size: 1.8em; 
+            margin: 0 0 15px 0; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1); 
+        }
+        .teacher-title { font-size: 2.5em; margin-bottom: 15px; }
+        .teacher-instructions { 
+            background: #E8F5E8; 
+            border: 3px solid #4CAF50; 
+            border-radius: 15px; 
+            padding: 15px; 
+            margin: 10px 0 20px 0; 
+            font-size: 1.1em; 
+            text-align: center; 
+            color: #2E7D32; 
+            max-width: 800px; 
+        }
+
+        .level-selection { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+            width: 100%; 
+            max-width: 800px; 
+        }
+        .level-option { 
+            display: flex; 
+            flex-direction: row; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 20px; 
+            width: 100%; 
+            background: #F5F5F5; 
+            border-radius: 15px; 
+            border: 2px solid #DDD; 
+            transition: all 0.3s; 
+        }
+        .level-option:hover { 
+            border-color: #FF6B6B; 
+            transform: translateY(-2px); 
+        }
+        .level-btn { 
+            background: #FF6B6B; 
+            color: white; 
+            border: none; 
+            padding: 12px 20px; 
+            border-radius: 20px; 
+            font-size: 1.2em; 
+            font-family: inherit; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+            width: 180px; 
+        }
+        .level-btn:hover { 
+            background: #FF5252; 
+            transform: scale(1.05); 
+        }
+        .level-description { 
+            color: #333; 
+            font-size: 1em; 
+            line-height: 1.3; 
+            margin-left: 15px; 
+            flex: 1; 
+        }
+        .level-description strong { 
+            color: #8B4513; 
+            display: block; 
+            margin-bottom: 5px; 
+        }
+
+        /* Nouvelle mise en page horizontale pour la page élève */
+        .game-area {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            flex: 1;
+            padding: 10px;
+            overflow: hidden;
+            align-items: flex-start;
+        }
+
+        .poulailler-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 0 0 auto;
+            min-width: 250px;
+        }
+
+        .section-title { 
+            font-size: 1.1em; 
+            color: #8B4513; 
+            text-align: center; 
+            margin: 0; 
+            border-bottom: 2px solid #DEB887; 
+            padding-bottom: 3px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            white-space: nowrap;
+        }
+
+        .poulailler { 
+            background: #8B4513; 
+            border-radius: 15px; 
+            padding: 22px; 
+            border: 3px solid #654321; 
+            box-shadow: 0 5px 12px rgba(139, 69, 19, 0.3);
+        }
+        .places-grid { 
+            display: grid; 
+            gap: 10px; 
+            justify-content: center; 
+        }
+        .place { 
+            width: 40px; 
+            height: 40px; 
+            background: #DEB887; 
+            border: 3px solid #CD853F; 
+            border-radius: 8px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 1.2em;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .places-input {
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .places-input label {
+            font-weight: bold;
+            color: #8B4513;
+            font-size: 0.9em;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        #inputPlaces {
+            width: 60px;
+            height: 35px;
+            text-align: center;
+            font-size: 1.4em;
+            font-family: inherit;
+            font-weight: bold;
+            border: 2px solid #FF6B6B;
+            border-radius: 6px;
+            background: #FFF;
+            color: #333;
+            box-shadow: 0 2px 4px rgba(255, 107, 107, 0.2);
+        }
+
+        #inputPlaces:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+        }
+
+        /* --- Boutons sous le poulailler --- */
+        .controls { 
+            text-align: center; 
+            margin-top: 15px; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: center; 
+            gap: 8px; 
+            flex-shrink: 0;
+        }
+        .btn { 
+            background: #4CAF50; 
+            color: white; 
+            border: none; 
+            padding: 8px 12px; 
+            border-radius: 15px; 
+            font-size: 0.9em; 
+            font-family: inherit; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+            box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
+        }
+        .btn:hover { 
+            background: #45a049; 
+            transform: translateY(-2px); 
+            box-shadow: 0 5px 12px rgba(76, 175, 80, 0.4);
+        }
+        .btn:disabled { 
+            background: #cccccc; 
+            cursor: not-allowed; 
+            transform: none; 
+            box-shadow: none;
+        }
+        .btn.back-btn { 
+            background: #FF9800; 
+        }
+        .btn.back-btn:hover { 
+            background: #F57C00; 
+        }
+
+        .families-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            height: 100%;
+        }
+
+        #famillesContainer {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 6px;
+            flex: 1;
+            max-height: 100%;
+        }
+
+        .famille {
+            background: white;
+            border: 2px solid #FF6B6B;
+            border-radius: 8px;
+            padding: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(255, 107, 107, 0.2);
+            min-height: 0;
+        }
+        .famille:hover { 
+            transform: scale(1.02); 
+            box-shadow: 0 3px 8px rgba(255, 107, 107, 0.4); 
+        }
+        .famille.selected { 
+            background: #E8F5E8; 
+            border-color: #4CAF50; 
+            box-shadow: 0 3px 8px rgba(76, 175, 80, 0.4);
+        }
+        .famille.correct { 
+            background: #C8E6C9; 
+            border-color: #4CAF50; 
+            box-shadow: 0 3px 8px rgba(76, 175, 80, 0.5);
+        }
+        .famille.incorrect { 
+            background: #FFCDD2; 
+            border-color: #F44336; 
+            box-shadow: 0 3px 8px rgba(244, 67, 54, 0.5);
+        }
+        .poules-display { 
+            display: grid; 
+            grid-template-columns: repeat(5, auto); /* max 5 par ligne */
+            justify-content: center; 
+            flex-wrap: wrap; 
+            gap: 3px; 
+            line-height: 1.1; 
+        }
+        .poule { 
+            font-size: 2.1em; /* taille poules */
+            filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.1));
+        }
+
+        @media (max-width: 900px) {
+            .game-area {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .poulailler-section {
+                min-width: auto;
+            }
+            
+            #famillesContainer {
+                grid-template-columns: repeat(3, 1fr);
+                grid-template-rows: repeat(2, 1fr);
+            }
+
+            .controls {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #famillesContainer {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 1fr);
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #famillesContainer {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(6, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Page enseignant -->
+    <div class="teacher-page" id="teacherPage">
+        <h1 class="teacher-title">🐔 Le poulailler 🐔</h1>
+        <div class="teacher-instructions">
+            <strong>Choisissez le niveau adapté à vos élèves :</strong><br>
+            Cette activité aide les élèves à comprendre qu'un poulailler peut accueillir une famille même s'il reste des places vides.
+        </div>
+        <div class="level-selection">
+            <div class="level-option">
+                <button class="level-btn" onclick="startGame(1)">Niveau 1</button>
+                <div class="level-description"><strong>Débutant</strong> Poulaillers avec 5 à 8 places<br>6 familles de 3 à 9 poules</div>
+            </div>
+            <div class="level-option">
+                <button class="level-btn" onclick="startGame(2)">Niveau 2</button>
+                <div class="level-description"><strong>Intermédiaire</strong> Poulaillers avec 6 à 12 places<br>6 familles de 4 à 14 poules</div>
+            </div>
+            <div class="level-option">
+                <button class="level-btn" onclick="startGame(3)">Niveau 3</button>
+                <div class="level-description"><strong>Confirmé</strong> Poulaillers avec 9 à 15 places<br>6 familles de 7 à 18 poules</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page élève -->
+    <div class="student-page" id="studentPage">
+        <h1>🐔 Le poulailler 🐔</h1>
+        
+        <div class="game-area">
+            <div class="poulailler-section">
+                <div class="section-title">🏠 Le poulailler</div>
+                <div id="poulaillerContainer"></div>
+                <div class="places-input">
+                    <label for="inputPlaces">Nombre de places disponibles :</label>
+                    <input type="number" id="inputPlaces" min="0" placeholder="?"/>
+                </div>
+
+                <!-- Boutons déplacés ici, sous le poulailler -->
+                <div class="controls">
+                    <button class="btn" onclick="verifier()" id="verifyBtn">✅ Vérifier mes réponses</button>
+                    <button class="btn" onclick="nouvellePartie()">🔄 Nouvelle partie</button>
+                    <button class="btn back-btn" onclick="backToTeacher()">Retour paramètres</button>
+                </div>
+            </div>
+
+            <div class="families-section">
+                <div class="section-title">👨‍👩‍👧‍👦 Les familles de poules</div>
+                <div id="famillesContainer"></div>
+            </div>
+        </div>
+
+    <div id="scoreDisplay" style="
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background: #FFEB3B;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-family: 'Comic Sans MS', 'Comic Neue', cursive;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 1000;
+">Score : 0 / 0</div>
+
+</div>
+
+<script>
+let currentLevel = 1;
+let selectedFamilies = new Set();
+let currentExercise = {};
+
+// Niveaux
+const levels = {
+    1: { 
+        poulaillerPlaces: [6, 8, 5, 7], 
+        families: [
+            {id: 1, count: 3, name: "Famille Rouge"},
+            {id: 2, count: 7, name: "Famille Bleue"},
+            {id: 3, count: 5, name: "Famille Verte"},
+            {id: 4, count: 9, name: "Famille Jaune"},
+            {id: 5, count: 4, name: "Famille Noire"},
+            {id: 6, count: 6, name: "Famille Blanche"}
+        ] 
+    },
+    2: { 
+        poulaillerPlaces: [6, 8, 10, 12, 7, 9], 
+        families: [
+            {id: 1, count: 4, name: "Famille Rose"},
+            {id: 2, count: 9, name: "Famille Orange"},
+            {id: 3, count: 12, name: "Famille Violette"},
+            {id: 4, count: 6, name: "Famille Cyan"},
+            {id: 5, count: 14, name: "Famille Marron"},
+            {id: 6, count: 8, name: "Famille Grise"}
+        ] 
+    },
+    3: { 
+        poulaillerPlaces: [12, 9, 15, 11, 10, 14, 13], 
+        families: [
+            {id: 1, count: 7, name: "Famille Arc-en-ciel"},
+            {id: 2, count: 12, name: "Famille Dorée"},
+            {id: 3, count: 9, name: "Famille Argentée"},
+            {id: 4, count: 15, name: "Famille Royale"},
+            {id: 5, count: 11, name: "Famille Emeraude"},
+            {id: 6, count: 18, name: "Famille Géante"}
+        ] 
+    }
+};
+
+let totalReussites = 0; // total des bonnes réponses cumulées
+let totalFamilles = 0;  // total des familles travaillées cumulées
+
+function startGame(level) {
+    currentLevel = level;
+    document.getElementById('teacherPage').classList.add('hidden');
+    document.getElementById('studentPage').classList.add('active');
+    nouvellePartie();
+}
+
+function backToTeacher() {
+    document.getElementById('teacherPage').classList.remove('hidden');
+    document.getElementById('studentPage').classList.remove('active');
+    selectedFamilies.clear();
+    document.getElementById('inputPlaces').value = '';
+}
+
+function nouvellePartie() {
+    selectedFamilies.clear();
+    document.getElementById('inputPlaces').value = '';
+    const levelData = levels[currentLevel];
+    const randomIndex = Math.floor(Math.random() * levelData.poulaillerPlaces.length);
+    const poulaillerPlaces = levelData.poulaillerPlaces[randomIndex];
+
+    // Définir les bornes pour chaque niveau
+    let minPoules, maxPoules;
+    if (currentLevel === 1) { minPoules = 3; maxPoules = 9; }
+    else if (currentLevel === 2) { minPoules = 4; maxPoules = 14; }
+    else { minPoules = 7; maxPoules = 18; }
+
+    // Générer dynamiquement les familles avec un nombre de poules aléatoire
+    const families = levelData.families.map((fam, idx) => {
+        // Pour éviter d'avoir deux familles avec exactement le même nombre, on peut mélanger un peu
+        // Mais ce n'est pas obligatoire, on peut juste tirer au hasard dans l'intervalle
+        return {
+            id: fam.id,
+            name: fam.name,
+            count: Math.floor(Math.random() * (maxPoules - minPoules + 1)) + minPoules
+        };
+    });
+
+    currentExercise = {
+        poulailler: { places: poulaillerPlaces }, 
+        families: families
+    };
+    generatePoulailler();
+    generateFamilies();
+    document.getElementById('verifyBtn').disabled = false;
+}
+
+function generatePoulailler() {
+    const container = document.getElementById('poulaillerContainer');
+    const places = currentExercise.poulailler.places;
+    let cols = Math.ceil(Math.sqrt(places));
+    if (places <= 9) cols = 3;
+    else if (places <= 18) cols = 4;
+    
+    container.innerHTML = `<div class="poulailler">
+        <div class="places-grid" style="grid-template-columns: repeat(${cols}, 1fr);">
+            ${Array(places).fill().map(() => '<div class="place"></div>').join('')}
+        </div>
+    </div>`;
+}
+
+function generateFamilies() {
+    const container = document.getElementById('famillesContainer');
+    container.innerHTML = currentExercise.families.map(fam => 
+        `<div class="famille" data-id="${fam.id}" onclick="toggleFamily(${fam.id})">
+            <div class="poules-display">
+                ${Array(fam.count).fill('🐔').map(p => `<span class="poule">${p}</span>`).join('')}
+            </div>
+        </div>`
+    ).join('');
+}
+
+function toggleFamily(id) {
+    if (document.getElementById('verifyBtn').disabled) return;
+    const elem = document.querySelector(`.famille[data-id="${id}"]`);
+    if (selectedFamilies.has(id)) { 
+        selectedFamilies.delete(id); 
+        elem.classList.remove('selected'); 
+    } else { 
+        selectedFamilies.add(id); 
+        elem.classList.add('selected'); 
+    }
+}
+
+function verifier() {
+    const poulaillerPlaces = currentExercise.poulailler.places;
+    const nombreFamilies = currentExercise.families.length; // nombre de familles de cet exercice
+    let scorePartie = 0; // nombre de familles correctes dans cette partie
+
+    document.querySelectorAll('.famille').forEach(famille => {
+        const id = parseInt(famille.getAttribute('data-id'));
+        const fam = currentExercise.families.find(f => f.id === id);
+        const isPossible = fam.count <= poulaillerPlaces;
+        const isSelected = selectedFamilies.has(id);
+
+        famille.classList.remove('selected', 'correct', 'incorrect');
+
+        // Vérification correcte
+        if ((isSelected && isPossible) || (!isSelected && !isPossible)) {
+            famille.classList.add('correct');
+            scorePartie += 1;
+        } else {
+            famille.classList.add('incorrect');
+        }
+    });
+
+    // Mise à jour du cumulatif
+    totalReussites += scorePartie;
+    totalFamilles += nombreFamilies;
+
+    // Affichage du score cumulatif
+    document.getElementById('scoreDisplay').innerText = `Score : ${totalReussites} / ${totalFamilles}`;
+
+    document.getElementById('verifyBtn').disabled = true;
+}
+
+function reinitialiser() {
+    selectedFamilies.clear();
+    document.getElementById('verifyBtn').disabled = false;
+    document.getElementById('inputPlaces').value = '';
+    document.querySelectorAll('.famille').forEach(famille => {
+        famille.classList.remove('selected', 'correct', 'incorrect');
+    });
+}
+</script>
+</body>
+</html>
